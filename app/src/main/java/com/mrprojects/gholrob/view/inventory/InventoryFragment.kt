@@ -5,7 +5,6 @@ import android.view.View
 import com.mrprojects.gholrob.databinding.InventoryFragmentBinding
 import com.mrprojects.gholrob.helper.initToolbar
 import com.mrprojects.gholrob.helper.openFragment
-import com.mrprojects.gholrob.helper.payment.LifePacks
 import com.mrprojects.gholrob.helper.setTime
 import com.mrprojects.gholrob.helper.showSuccessDialog
 import com.mrprojects.gholrob.helper.updateHearts
@@ -27,6 +26,7 @@ import ir.radesh.basemodule.baseViews.BaseActivity
 import ir.radesh.basemodule.baseViews.BaseFragment
 import ir.radesh.basemodule.commons.getAdp
 import ir.radesh.basemodule.commons.initGrid
+import ir.radesh.basemodule.commons.pulseAnimation
 import ir.radesh.basemodule.commons.toMoneyString
 import ir.radesh.basemodule.commons.visibleByBoolean
 
@@ -48,6 +48,12 @@ class InventoryFragment : BaseFragment<InventoryFragmentBinding>(InventoryFragme
 
         initToolbar(title = "گنجه")
 
+        uiConfig()
+        userConfig()
+        clicks()
+    }
+
+    fun uiConfig(){
         binding.rvProfiles.initGrid(3, canScroll = false)
         binding.rvProfiles.adapter = ProfileImageAdapter(false) { position, item ->
             if (item.isComingSoon) {
@@ -62,19 +68,25 @@ class InventoryFragment : BaseFragment<InventoryFragmentBinding>(InventoryFragme
                     })
             }
         }
-
-        userConfig()
-        clicks()
+        binding.HeartsLayout.tvBonus.pulseAnimation()
+        binding.lnrCoin.tvBonus.pulseAnimation()
+        binding.lnrEye.tvBonus.pulseAnimation()
+        binding.lnrShield.tvBonus.pulseAnimation()
     }
-
     fun userConfig() {
         userViewModel = Provider.provideUserViewModel(this)
         userViewModel.loadUser()
         userViewModel.user.observe(viewLifecycleOwner) { user ->
-            binding.tvCoins.text = user.coins.toMoneyString()
-            binding.tvLifeCount.text = user.lives.toMoneyString()
-            binding.tvEyeCounts.text = user.eyes.toMoneyString()
-            binding.tvShieldCount.text = user.shields.toMoneyString()
+
+            binding.lnrLife.tvCount.text = user.lives.toMoneyString()
+            binding.lnrCoin.tvCount.text = user.coins.toMoneyString()
+            binding.lnrEye.tvCount.text = user.eyes.toMoneyString()
+            binding.lnrShield.tvCount.text = user.shields.toMoneyString()
+
+            binding.lnrCoin.tvBonus.visibleByBoolean(user.canGetBonusCoin())
+            binding.lnrShield.tvBonus.visibleByBoolean(user.canGetBonusShield())
+            binding.lnrEye.tvBonus.visibleByBoolean(user.canGetBonusEye())
+
             binding.HeartsLayout.updateHearts(user, showAdd = true, showTimer = true)
 
             val profiles = Profiles.Companion.getAllAsProfileImages()
@@ -108,19 +120,19 @@ class InventoryFragment : BaseFragment<InventoryFragmentBinding>(InventoryFragme
             openFragment(ProfileFragment.newInstance())
         }
 
-        binding.lnrCoin.setOnClickListener {
+        binding.lnrCoin.root.setOnClickListener {
             (requireActivity() as? BaseActivity<*>)?.showBuyCoinDialog(userViewModel)
         }
 
-        binding.lnrLife.setOnClickListener {
+        binding.lnrLife.root.setOnClickListener {
             (requireActivity() as? BaseActivity<*>)?.showBuyLifeDialog(userViewModel)
         }
 
-        binding.lnrEye.setOnClickListener {
+        binding.lnrEye.root.setOnClickListener {
             (requireActivity() as? BaseActivity<*>)?.showBuyEyeDialog(userViewModel)
         }
 
-        binding.lnrShield.setOnClickListener {
+        binding.lnrShield.root.setOnClickListener {
             (requireActivity() as? BaseActivity<*>)?.showBuyShieldDialog(userViewModel)
         }
 

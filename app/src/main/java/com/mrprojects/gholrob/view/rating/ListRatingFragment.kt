@@ -1,6 +1,7 @@
 package com.mrprojects.gholrob.view.rating
 
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import com.mrprojects.gholrob.R
 import com.mrprojects.gholrob.databinding.RatingListFragmentBinding
@@ -54,7 +55,7 @@ class ListRatingFragment : BaseFragment<RatingListFragmentBinding>(RatingListFra
     private fun clicks() {
 
         binding.userRatingLayout.root.setOnClickListener {
-            openFragment(ProfileFragment.newInstance(), addToContainer=true)
+            openFragment(ProfileFragment.newInstance(), animationGravity= Gravity.BOTTOM, )
         }
     }
 

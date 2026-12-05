@@ -24,6 +24,8 @@ import com.mrprojects.gholrob.view.dialogs.showSettingsDialog
 import com.mrprojects.gholrob.view.inventory.InventoryFragment
 import com.mrprojects.gholrob.view.play.TutorialPlayFragment
 import com.mrprojects.gholrob.view.play.history.HistoryFragment
+import com.mrprojects.gholrob.view.profile.ProfileImageAdapter
+import com.mrprojects.gholrob.view.profile.showProfileImageInfoDialog
 import com.mrprojects.gholrob.view.profile.showProfileInfoDialog
 import com.mrprojects.gholrob.view.rating.MainRatingFragment
 import com.mrprojects.gholrob.view.tutorial.TutorialFragment
@@ -31,9 +33,13 @@ import com.mrprojects.gholrob.viewmodel.UserViewModel
 import ir.radesh.basemodule.baseViews.BaseActivity
 import ir.radesh.basemodule.baseViews.BaseFragment
 import ir.radesh.basemodule.commons.convertMillisToHuman
+import ir.radesh.basemodule.commons.initGrid
+import ir.radesh.basemodule.commons.pulseAnimation
 import ir.radesh.basemodule.commons.setEventBus
+import ir.radesh.basemodule.commons.visibleByBoolean
 import ir.radesh.basemodule.helper.PrefHelper
 import org.greenrobot.eventbus.Subscribe
+import timber.log.Timber
 
 class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::inflate) {
     private lateinit var userViewModel: UserViewModel
@@ -47,12 +53,16 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        uiConfig()
         userConfig()
         clicks()
         login()
 
+    }
 
+    fun uiConfig(){
+        binding.HeartsLayout.tvBonus.pulseAnimation()
+        binding.tvInventoryBonus.pulseAnimation()
     }
 
     fun userConfig() {
@@ -60,22 +70,22 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
         userViewModel.loadUser()
         userViewModel.user.observe(viewLifecycleOwner) { user ->
             if (user != null) {
-                onUserDataUpdated(user)
+                binding.tvLifeCount.text = user.lives.toString()
+                binding.tvCoins.text = user.coins.toString()
+                Timber.e("observe: $user, user.canGetAnyBonus(): ${user.canGetAnyBonus()}, user.canGetBonusEnergy(): ${user.canGetBonusEnergy()}")
+
+                binding.HeartsLayout.updateHearts(user, showAdd = true, showTimer = false)
+                binding.tvStart.text = if (user.haveUnfinishedAttempt()) "ادامه" else "شروع"
+                binding.profileLayout.tvUsername.text = user.name
+                binding.profileLayout.ivProfileImage.setImageResource(user.getProfileResource())
+                binding.tvInventoryBonus.visibleByBoolean(user.canGetAnyBonus())
+
             }
         }
         userViewModel.heartTimer.timer.observe(viewLifecycleOwner) { millis ->
             binding.HeartsLayout.lnrTimer.setTime(millis)
         }
 
-    }
-
-    fun onUserDataUpdated(user: User) {
-        binding.tvLifeCount.text = user.lives.toString()
-        binding.tvCoins.text = user.coins.toString()
-        binding.HeartsLayout.updateHearts(user, showAdd = true, showTimer = false)
-        binding.tvStart.text = if (user.haveUnfinishedAttempt()) "ادامه" else "شروع"
-        binding.profileLayout.tvUsername.text = user.name
-        binding.profileLayout.ivProfileImage.setImageResource(user.getProfileResource())
     }
 
     private fun login() {

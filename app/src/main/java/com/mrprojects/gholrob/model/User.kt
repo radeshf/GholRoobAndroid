@@ -69,13 +69,18 @@ class User {
     fun nextHeartTimeMillis() = nextHeartTime
     fun haveUnfinishedAttempt() = unfinishedAttemptId != null && unfinishedAttemptId != 0
     fun haveLife() = lives > 0
+    fun isFullCharge() = this.currentHearts >= this.maxHearts
 
     fun getProfileResource(): Int {
         return AvatarMapper.getResourceId(this.profileImage)
     }
 
     fun canGetBonusEnergy(): Boolean {
-        return this.nextBonusHeartTime <= 0
+        return this.nextBonusHeartTime <= 0 && !this.isFullCharge()
+    }
+
+    fun canGetBonusCoin(): Boolean {
+        return this.nextBonusCoinTime <= 0
     }
 
     fun canGetBonusEye(): Boolean {
@@ -84,6 +89,10 @@ class User {
 
     fun canGetBonusShield(): Boolean {
         return this.nextBonusShieldTime <= 0
+    }
+
+    fun canGetAnyBonus(): Boolean {
+        return this.canGetBonusEnergy() || this.canGetBonusEye() || this.canGetBonusShield() || this.canGetBonusCoin()
     }
 
     fun hasPurchasedProfile(item: ProfileImage): Boolean {

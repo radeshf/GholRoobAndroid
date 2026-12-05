@@ -86,104 +86,20 @@
                 android:layout_height="wrap_content"
                 >
 
-                <LinearLayout
+
+                <include layout="@layout/inventory_life_layout"
                     android:id="@+id/lnrLife"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_home_life"
-                    android:paddingHorizontal="@dimen/_5sdp"
-                    android:layout_marginEnd="@dimen/_5sdp"
-                    android:gravity="center"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lnrCoin">
+                    />
 
-                    <ImageView
-                        android:id="@+id/ivLife"
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:background="@drawable/touch_effect"
-                        android:contentDescription="@string/contentDescription"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ig_heart"
-                        android:visibility="visible"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/textColorOnDark"
-                            android:textSize="@dimen/textMedium"
-                            android:text="نوش دارو" />
-
-                        <TextView
-                            android:id="@+id/tvLifeCount"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/heart_color"
-                            android:textSize="@dimen/textExtraLarge"
-                            tools:text="0" />
-
-                    </LinearLayout>
-
-
-                </LinearLayout>
-
-                <LinearLayout
+                <include layout="@layout/inventory_coin_layout"
                     android:id="@+id/lnrCoin"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_5sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_home_coin"
-                    android:paddingHorizontal="@dimen/_5sdp"
-                    android:gravity="center">
-
-                    <ImageView
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:background="@drawable/touch_effect"
-                        android:contentDescription="@string/contentDescription"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ig_coin"
-                        android:visibility="visible"
-                        />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/textColorOnDark"
-                            android:textSize="@dimen/textMedium"
-                            android:text="سکه" />
-
-                        <TextView
-                            android:id="@+id/tvCoins"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/coin_color"
-                            android:textSize="@dimen/textExtraLarge"
-                            tools:text="0" />
-
-                    </LinearLayout>
-
-
-
-                </LinearLayout>
+                    />
 
             </LinearLayout>
 
@@ -193,100 +109,22 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 >
 
-                <LinearLayout
+                <include layout="@layout/inventory_shield_layout"
                     android:id="@+id/lnrShield"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_normal"
-                    android:paddingHorizontal="@dimen/_5sdp"
-                    android:layout_marginEnd="@dimen/_5sdp"
-                    android:gravity="center">
-
-                    <ImageView
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:background="@drawable/touch_effect"
-                        android:contentDescription="@string/contentDescription"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ig_shield"
-                        android:visibility="visible"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/textColorOnDark"
-                            android:textSize="@dimen/textMedium"
-                            android:text="سپر" />
-
-                        <TextView
-                            android:id="@+id/tvShieldCount"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/textExtraLarge"
-                            tools:text="0" />
-
-                    </LinearLayout>
+                    />
 
 
-                </LinearLayout>
-
-                <LinearLayout
+                <include layout="@layout/inventory_eye_layout"
                     android:id="@+id/lnrEye"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_5sdp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_normal"
-                    android:paddingHorizontal="@dimen/_5sdp"
-                    android:gravity="center">
-
-                    <ImageView
-                        android:layout_width="@dimen/_30sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:background="@drawable/touch_effect"
-                        android:contentDescription="@string/contentDescription"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ig_eye"
-                        android:visibility="visible"
-                        />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/textColorOnDark"
-                            android:textSize="@dimen/textMedium"
-                            android:text="چشم" />
-
-                        <TextView
-                            android:id="@+id/tvEyeCounts"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:textColor="@color/white"
-                            android:textSize="@dimen/textExtraLarge"
-                            tools:text="0" />
-
-                    </LinearLayout>
+                    />
 
 
-                </LinearLayout>
 
             </LinearLayout>
 

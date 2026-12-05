@@ -1,4 +1,10 @@
 
+V1.6.7 in 1405/08/05
+- Add dot to main and inventory
+- Redesign play button
+- Redesign main items
+- Fix edit profile page
+
 V1.5.6 in 1405/07/19
 - Add progress to enemies
 - Add progress to game

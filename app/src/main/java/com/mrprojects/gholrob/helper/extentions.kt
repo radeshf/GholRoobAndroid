@@ -59,8 +59,8 @@ import java.io.File
 import java.io.IOException
 import kotlin.jvm.Throws
 
-fun Fragment.openFragment(fragment: Fragment, addToBackStack: Boolean = true, addToContainer: Boolean =false) {
-    parentFragmentManager.changeTo(R.id.mainContainer, fragment, addToBackStack = addToBackStack, addToContainer = addToContainer, animationGravity = Gravity.CENTER)
+fun Fragment.openFragment(fragment: Fragment, addToBackStack: Boolean = true, addToContainer: Boolean =false, animationGravity: Int = Gravity.CENTER) {
+    parentFragmentManager.changeTo(R.id.mainContainer, fragment, addToBackStack = addToBackStack, addToContainer = addToContainer, animationGravity = animationGravity)
 }
 
 
@@ -316,6 +316,8 @@ fun HeartsLayoutBinding.updateHearts(user: User, showAdd: Boolean = false, showT
     val userMaxHearts = user.maxHearts
     val isFullEnergy = userCurrentHeart != userMaxHearts
     tvHeartCount.text = userCurrentHeart.toString()
+    tvBonus.visibleByBoolean(user.canGetBonusEnergy())
+
     ivHeartAdd.visibleByBoolean(showAdd)
     lnrTimer.root.visibleByBoolean((showTimer || userCurrentHeart == 0) && isFullEnergy)
 

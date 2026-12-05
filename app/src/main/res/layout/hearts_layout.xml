@@ -14,6 +14,17 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvBonus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:text="🟢"
+        android:textSize="@dimen/_9sdp" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -84,6 +95,7 @@
         android:src="@drawable/ig_add"
 
         />
+
 </LinearLayout>
 
     <include layout="@layout/timer_layout"
