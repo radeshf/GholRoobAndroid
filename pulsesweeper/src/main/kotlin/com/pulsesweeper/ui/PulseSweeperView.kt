@@ -116,7 +116,7 @@ class PulseSweeperView @JvmOverloads constructor(
     var config: PulseSweeperConfig = PulseSweeperConfig()
         set(value) {
             field = value
-            sfx.enabled = value.soundEnabled
+            sfx.enabled = settings.sound ?: value.soundEnabled
             haptics.enabled = value.hapticsEnabled
             keepScreenOn = value.keepScreenOn
             applyLanguage(value)
@@ -163,7 +163,7 @@ class PulseSweeperView @JvmOverloads constructor(
 
     // ───────────────────────── infinite mode state ─────────────────────────
     private var infiniteMode = false
-    private var infiniteSelected = false
+    private var infiniteSelected = true
     private var inf = InfiniteField(0L)
     private var infSectionBonus = 0
     private var infSummary: InfiniteSession.Summary? = null
@@ -1671,6 +1671,7 @@ class PulseSweeperView @JvmOverloads constructor(
 
     private fun toggleSound() {
         sfx.enabled = !sfx.enabled
+        settings.sound = sfx.enabled
         if (sfx.enabled) sfx.play(SoundFx.CLICK)
     }
 

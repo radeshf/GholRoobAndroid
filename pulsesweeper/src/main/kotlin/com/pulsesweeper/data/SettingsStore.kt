@@ -17,8 +17,16 @@ internal class SettingsStore(context: Context) {
             editor.apply()
         }
 
+    var sound: Boolean?
+        get() = if (prefs.contains(KEY_SOUND)) prefs.getBoolean(KEY_SOUND, true) else null
+        set(value) {
+            val editor = prefs.edit()
+            if (value == null) editor.remove(KEY_SOUND) else editor.putBoolean(KEY_SOUND, value)
+            editor.apply()
+        }
     private companion object {
         const val PREFS = "pulsesweeper_settings"
         const val KEY_LANGUAGE = "language"
+        const val KEY_SOUND = "sound"
     }
 }
