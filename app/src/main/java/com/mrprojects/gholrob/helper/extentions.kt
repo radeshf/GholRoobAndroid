@@ -305,11 +305,15 @@ fun Context.openMarketRatePage() {
     }
 
 }
+fun getDeviceID(): String {
+    return Settings.Secure.getString(App.instance.applicationContext.contentResolver, Settings.Secure.ANDROID_ID)
+}
 
 fun getDeviceUsername(): String {
-    val deviceId = Settings.Secure.getString(App.instance.applicationContext.contentResolver, Settings.Secure.ANDROID_ID)
+    val deviceId = getDeviceID()
     return "${AppConfig.USERNAME_PREFIX}-$deviceId"
 }
+
 
 fun HeartsLayoutBinding.updateHearts(user: User, showAdd: Boolean = false, showTimer: Boolean = false) {
     val userCurrentHeart = user.currentHearts

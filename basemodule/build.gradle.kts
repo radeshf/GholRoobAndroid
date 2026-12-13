@@ -59,7 +59,7 @@ dependencies {
 
     //Logger
     api ("com.jakewharton.timber:timber:4.7.1")
-    api ("com.squareup.okhttp3:logging-interceptor:3.11.0")//don"t update it
+    api("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
     //FONT
     api ("io.github.inflationx:calligraphy3:3.1.1")

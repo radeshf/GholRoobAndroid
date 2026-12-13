@@ -45,6 +45,8 @@ import com.mrprojects.gholrob.view.play.PlayFragment
 import com.mrprojects.gholrob.viewmodel.UserViewModel
 import com.mrprojects.helper.payment.PaymentHelper
 import com.mrprojects.helper.payment.PaymentPost
+import com.mrprojects.witk.helper.adplay.AdPlayHelper
+import com.mrprojects.witk.helper.adplay.AdPlayHost
 import ir.radesh.basemodule.commons.changeTo
 import ir.radesh.basemodule.commons.setEventBus
 import ir.radesh.basemodule.helper.PrefHelper
@@ -52,7 +54,7 @@ import ir.radesh.basemodule.helper.loading.showLoading
 import kotlinx.coroutines.launch
 import org.greenrobot.eventbus.Subscribe
 
-class MainActivity : BaseAppActivity<ActivityMainBinding>(ActivityMainBinding::inflate){
+class MainActivity : BaseAppActivity<ActivityMainBinding>(ActivityMainBinding::inflate), AdPlayHost{
 
     private lateinit var userViewModel: UserViewModel
     private var bgMusic: BgMusicPlayer ?= null
@@ -64,6 +66,8 @@ class MainActivity : BaseAppActivity<ActivityMainBinding>(ActivityMainBinding::i
     private var skipBackDialog = false
     private var testPackToBuy: LifePacks? = null
 
+    override val adPlay by lazy { AdPlayHelper(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         supportFragmentManager.changeTo(R.id.mainContainer, MainFragment.newInstance(),false, Gravity.CENTER,false)
@@ -74,10 +78,14 @@ class MainActivity : BaseAppActivity<ActivityMainBinding>(ActivityMainBinding::i
         hideSystemUI()
         onBackHandle()
         configMusic()
+        adPlayConfig()
     }
 
 
 
+    private fun adPlayConfig() {
+        adPlay.start()
+    }
     private fun configPayment() {
         paymentInterface = PaymentHelper(this) { success, type, purchase ->
             if (type == PaymentOperation.PURCHASE) {
@@ -389,9 +397,10 @@ class MainActivity : BaseAppActivity<ActivityMainBinding>(ActivityMainBinding::i
     }
 
     override fun onDestroy() {
-        super.onDestroy()
+        adPlay.close()
         bgMusic?.release()
         sfx?.release()
         adsHelper.destroyAd()
+        super.onDestroy()
     }
 }

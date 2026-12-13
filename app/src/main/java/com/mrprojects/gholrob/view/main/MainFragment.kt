@@ -2,6 +2,8 @@ package com.mrprojects.gholrob.view.main
 
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.lifecycleScope
+import com.mrprojects.gholrob.R
 import com.mrprojects.gholrob.databinding.MainFragmentBinding
 import com.mrprojects.gholrob.helper.noInternetDialog
 import com.mrprojects.gholrob.helper.openFragment
@@ -30,20 +32,30 @@ import com.mrprojects.gholrob.view.profile.showProfileInfoDialog
 import com.mrprojects.gholrob.view.rating.MainRatingFragment
 import com.mrprojects.gholrob.view.tutorial.TutorialFragment
 import com.mrprojects.gholrob.viewmodel.UserViewModel
+import com.mrprojects.witk.helper.adplay.AdPlayHost
+import com.mrprojects.witk.helper.adplay.PopupAdRenderer
+import com.mrprojects.witk.helper.adplay.PopupButtonAdRenderer
+import com.pulsesweeper.ui.PulseSweeperActivity
+import ir.addata.adplay.presentation.AdCreativeView
+import ir.addata.adplay.presentation.AdPresentationResult
 import ir.radesh.basemodule.baseViews.BaseActivity
 import ir.radesh.basemodule.baseViews.BaseFragment
 import ir.radesh.basemodule.commons.convertMillisToHuman
+import ir.radesh.basemodule.commons.goTo
 import ir.radesh.basemodule.commons.initGrid
 import ir.radesh.basemodule.commons.pulseAnimation
 import ir.radesh.basemodule.commons.setEventBus
 import ir.radesh.basemodule.commons.visibleByBoolean
 import ir.radesh.basemodule.helper.PrefHelper
+import kotlinx.coroutines.launch
 import org.greenrobot.eventbus.Subscribe
 import timber.log.Timber
 
 class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::inflate) {
     private lateinit var userViewModel: UserViewModel
-
+    private val adPlay get() = (requireActivity() as AdPlayHost).adPlay
+    private var popupRenderer: PopupAdRenderer? = null
+    private var buttonRenderer: PopupButtonAdRenderer? = null
 
     companion object {
         fun newInstance(): MainFragment {
@@ -57,6 +69,7 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
         userConfig()
         clicks()
         login()
+        setupPopupAds()
 
     }
 
@@ -173,6 +186,11 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
             openFragment(InventoryFragment.newInstance())
         }
 
+        binding.brnMinesweeper.setOnClickListener {
+//            openFragment(MinesweeperFragment())
+            goTo(PulseSweeperActivity::class.java, finish = false)
+        }
+
     }
 
     fun addEnergyByAds() {
@@ -188,8 +206,32 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
         warningDialog(s)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    private fun setupPopupAds() {
+        binding.layoutAdplay.btnDismiss.tvDismiss.text = getString(com.radesh.basemodule.R.string.close)
+        val popup = PopupAdRenderer(
+            overlay = binding.layoutAdplay.root,
+            imageView = binding.layoutAdplay.ivImage,
+            tvTitle = binding.layoutAdplay.tvTitle,
+            tvDescription = binding.layoutAdplay.tvDescription,
+            tvButton = binding.layoutAdplay.tvConfirmBtn,
+            btnAction = binding.layoutAdplay.btnConfirm,
+            closeButton = binding.layoutAdplay.btnDismiss.root,
+            onVisibilityChanged = {  },
+        ).also { popupRenderer = it }
+
+        val button = PopupButtonAdRenderer(
+            container = binding.popupButtonContainer,
+            imageView = binding.popupButtonImage,
+        ).also { buttonRenderer = it }
+
+
+        val scope = viewLifecycleOwner.lifecycleScope
+        scope.launch {
+            val result = adPlay.showPopupButton(button, popup, scope = scope) { popupResult ->
+                if (popupResult !is AdPresentationResult.Shown) popup.hide()
+            }
+            if (result !is AdPresentationResult.Shown) button.hide()
+        }
     }
 
     public override fun onStart() {
@@ -218,4 +260,11 @@ class MainFragment : BaseFragment<MainFragmentBinding>(MainFragmentBinding::infl
 
         userViewModel.storeUser(currentUser)
     }
+
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+    }
+
 }

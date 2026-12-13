@@ -3,9 +3,17 @@
 buildscript {
     ext.kotlin_version = "2.1.0"
     repositories {
-        google()
+        // Iranian mirrors
+        maven { url "https://maven.myket.ir" }
+        // maven { url "https://mirror-maven.pkg.shecan.ir/central" }
+
+        // Chinese mirrors (Aliyun)
+        // maven { url "https://maven.aliyun.com/repository/google" }
+        // maven { url "https://maven.aliyun.com/repository/public" }
+        // maven { url "https://maven.aliyun.com/repository/gradle-plugin" }
 
         maven { url "https://maven.google.com/"}
+        google()
         maven { url 'https://dl.bintray.com/tapsellorg/maven' }
         maven { url 'https://jitpack.io' }
         mavenCentral()
@@ -23,14 +31,21 @@ buildscript {
 
 allprojects {
     repositories {
-        google()
+        // Iranian mirrors
+        maven { url "https://maven.myket.ir" }
+        // maven { url "https://mirror-maven.pkg.shecan.ir/central" }
+
+        // Chinese mirrors (Aliyun)
+        // maven { url "https://maven.aliyun.com/repository/google" }
+        // maven { url "https://maven.aliyun.com/repository/public" }
+
         maven { url "https://maven.google.com/"}
+        google()
         maven { url 'https://dl.bintray.com/tapsellorg/maven' }
         maven { url 'https://jitpack.io' }
         mavenCentral()
     }
 }
-
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

@@ -86,6 +86,7 @@ import ir.radesh.basemodule.helper.DialogLoadingHelper
 import ir.radesh.basemodule.helper.LoadingHelperV2
 import ir.radesh.basemodule.helper.viewpager.adapter.BottomBarAdapter
 import okhttp3.MediaType
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import org.greenrobot.eventbus.EventBus
@@ -1079,17 +1080,17 @@ fun Context.copyTextToClipboard(textToCopy: String) {
 }
 
 fun File.getRequestPartBody(fieldName: String): MultipartBody.Part {
-    val requestBody = RequestBody.create(MediaType.parse("*multipart/form-data*"), this)
+    val requestBody = RequestBody.create("*multipart/form-data*".toMediaTypeOrNull(), this)
     return MultipartBody.Part.createFormData(fieldName, name, requestBody)
 }
 
 fun Uri.getRequestPartBody(context: Context, fieldName: String, fileName: String): MultipartBody.Part {
-    val requestBody = RequestBody.create(MediaType.parse("*multipart/form-data*"), context.contentResolver.openInputStream(this)?.readBytes()!!)
+    val requestBody = RequestBody.create("*multipart/form-data*".toMediaTypeOrNull(), context.contentResolver.openInputStream(this)?.readBytes()!!)
     return MultipartBody.Part.createFormData(fieldName, fileName, requestBody)
 }
 
 fun String.getRequestBody(): RequestBody {
-    return RequestBody.create(MediaType.parse("text/plain"), this)
+    return RequestBody.create("text/plain".toMediaTypeOrNull(), this)
 }
 
 fun SwipeRefreshLayout.hide() {

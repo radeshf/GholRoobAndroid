@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No permissions required: haptics use View.performHapticFeedback, scores/settings use SharedPreferences and the Infinite-mode save is a private file in filesDir. -->
+    <application>
+        <activity
+            android:name="com.pulsesweeper.ui.PulseSweeperActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
+    </application>
+
+</manifest>

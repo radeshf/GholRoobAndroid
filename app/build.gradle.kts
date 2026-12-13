@@ -16,10 +16,10 @@ android {
 
     defaultConfig {
         applicationId = "com.mrprojects.gholrob"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.6.7"
+        versionCode = 8
+        versionName = "1.8.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
 
@@ -76,6 +76,7 @@ android {
             resValue("string", "app_name", "GholRoob")
             resValue("string", "app_name_farsi", "غول روب")
             buildConfigField("String", "USERNAME_PREFIX", "\"gholroob\"")
+            buildConfigField("String", "ADPLAY_KEY", "\"e28ec661120638bdbe1ddfe8aa93fffafe08f0dd21900d1fbc771576a8ea0b6c\"")
         }
 
         create("bazaar") {
@@ -140,10 +141,18 @@ dependencies {
 
     implementation("ir.tapsell.plus:tapsell-plus-sdk-android:2.1.7")
 
+    implementation(files("libs/adplay-sdk-v1.2-release.aar"))
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("com.google.android.gms:play-services-ads-identifier:18.2.0")
+
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("com.airbnb.android:lottie:6.1.0")
     implementation(project(mapOf("path" to ":basemodule")))
+//    implementation(project(mapOf("path" to ":mindsweeper")))
+    implementation(project(mapOf("path" to ":pulsesweeper")))
 }
 
 configurations.all {

@@ -1,4 +1,9 @@
 
+V1.8.8 in 1405/09/22
+- Add adPlay ads
+- Add offline minesweeper
+
+
 V1.6.7 in 1405/08/05
 - Add dot to main and inventory
 - Redesign play button

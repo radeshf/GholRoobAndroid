@@ -122,7 +122,7 @@ object Provider {
                     .header("X-APPLICATION", AppConfig.ID)
                     .header("X-APPLICATION-SOURCE", AppConfig.SOURCE)
                     .header("X-ANDROID-SDK", Build.VERSION.SDK_INT.toString())
-                    .method(original.method(), original.body())
+                    .method(original.method, original.body)
                 val request = requestBuilder.build()
                 chain.proceed(request)
             }

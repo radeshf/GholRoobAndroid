@@ -10,6 +10,7 @@ object AppConfig {
     const val USERNAME_PREFIX = BuildConfig.USERNAME_PREFIX
 //    const val PAYMENT_KEY = ""
     const val PAYMENT_KEY = BuildConfig.PAYMENT_KEY
+    const val ADPLAY_KEY = BuildConfig.ADPLAY_KEY
 
     const val BASE_URL = "https://gholrob.radeshf.ir"
 //    const val BASE_URL = "http://192.168.1.101:18001"
